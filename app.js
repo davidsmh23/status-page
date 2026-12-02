@@ -56,9 +56,7 @@ function renderHero(d, now) {
   $("hero-title").textContent = title;
   const bits = [];
   if (d.checked) bits.push(`Comprobado ${ago(now - d.checked)}`);
-  if (d.pi?.uptime != null) bits.push(`servidor encendido desde ${dur(d.pi.uptime + (now - d.pi.last))}`);
-  else if (d.pi?.last) bits.push(`última señal del servidor ${ago(now - d.pi.last)}`);
-  if (d.pi?.temp != null) bits.push(`${nf.format(d.pi.temp)} °C`);
+  if (d.pi?.last && d.overall === "major") bits.push(`última señal del servidor ${ago(now - d.pi.last)}`);
   $("hero-meta").textContent = bits.join(" · ") || " ";
 }
 
