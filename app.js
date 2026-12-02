@@ -76,13 +76,12 @@ function rowHtml(it, days) {
   const name = it.url
     ? `<a class="name" href="${esc(it.url)}" rel="noopener">${esc(it.name)}</a>`
     : `<span class="name">${esc(it.name)}</span>`;
-  const tag = it.vpn ? `<span class="tag" title="Solo accesible por VPN o desde casa">VPN</span>` : "";
   const ms = it.status === "ok" && it.ms != null ? `<span class="ms">${it.ms} ms</span>` : "";
   const bars = it.days.map((p, i) => `<i data-k="${days[i]}"${p == null ? "" : ` data-p="${bucket(p)}" data-v="${p}"`}></i>`).join("");
   const up = it.uptime == null ? "—" : `${nf.format(it.uptime)} %`;
   return `<li class="row">
     <div class="svc"><span class="dot" data-s="${it.status}"></span>
-      <div class="names">${name}${tag}${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ""}</div></div>
+      <div class="names">${name}${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ""}</div></div>
     <div class="state" data-s="${it.status}"><b>${STATE[it.status] || STATE.unknown}</b>${ms}</div>
     <div class="hist"><div class="bars" aria-hidden="true">${bars}</div><span class="up" title="Disponibilidad en los últimos 90 días">${up}</span></div>
   </li>`;
