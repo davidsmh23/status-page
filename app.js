@@ -1,5 +1,4 @@
-// Página de estado de davidsmh.es. Los datos los da el vigilante externo (Worker «avisos» en Cloudflare),
-// que comprueba todo cada 5 minutos. Esta página solo los pinta y se refresca cada minuto.
+// Página de estado de davidsmh.es: pinta el estado de cada servicio y se refresca cada minuto.
 const API = "https://avisos.davidsmh.es/public/status";
 const REFRESH_MS = 60_000;
 const TZ = "Europe/Madrid";
@@ -112,7 +111,7 @@ function render() {
   renderGroups(data);
   renderRecent(data);
   const s = data.overall;
-  document.title = `${s === "ok" || s === "warn" ? "✅" : s === "maint" ? "🔧" : s === "unknown" ? "❔" : "🔴"} Estado · davidsmh.es`;
+  document.title = `${s === "partial" || s === "major" ? "🔴 " : ""}Estado · davidsmh.es`;
 }
 
 async function load() {
